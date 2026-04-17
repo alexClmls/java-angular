@@ -1,0 +1,46 @@
+### 1. Créer un utilisateur (valide)
+POST http://localhost:8080/users
+Content-Type: application/json
+
+{ "prenom": "Alice", "age": 30 }
+
+###
+
+### 2. Créer — test validation (doit retourner 400)
+POST http://localhost:8080/users
+Content-Type: application/json
+
+{ "prenom": "", "age": 200 }
+
+###
+
+### 3. Récupérer tous les utilisateurs
+GET http://localhost:8080/users
+
+###
+
+### 4. Récupérer par id
+GET http://localhost:8080/users/1
+
+###
+
+### 5. Id inexistant (doit retourner 404)
+GET http://localhost:8080/users/999
+
+###
+
+### 6. Mettre à jour
+PUT http://localhost:8080/users/1
+Content-Type: application/json
+
+{ "prenom": "Alicia", "age": 31 }
+
+###
+
+### 7. Supprimer
+DELETE http://localhost:8080/users/1
+
+###
+
+### 8. Supprimer id inexistant (doit retourner 404)
+DELETE http://localhost:8080/users/999
